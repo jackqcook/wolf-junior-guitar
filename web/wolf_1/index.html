@@ -1,5 +1,5 @@
 <!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Wolf Junior Guitar — Wolf 1</title>
-<meta name="theme-color" content="#96cdf0">
+<meta name="theme-color" content="#2877ca">
 <meta name="description" content="Spin Wolf 1 in 3D and compare four simulated electric guitars with clean, crunchy and heavily distorted chords.">
 <meta property="og:title" content="Wolf Junior Guitar · Wolf 1">
 <meta property="og:description" content="Try the 3D guitar or play a blind listening test with four guitar models.">
@@ -458,9 +458,115 @@ button,select{touch-action:manipulation}
  .vol{display:none}
  .deviceVolume{display:inline!important;font-size:14px}
 }
+
+/* Two-colour print cover. Keep the grain off the touch targets' hit areas. */
+:root{--stock:#fff1d1;--press:#201e24;--cobalt:#176bc9;--vermilion:#ee3a29;--sun:#ffbf49;--ink:var(--press);--gold:#942319}
+.plates,.printArt,.printArt svg,body::after{pointer-events:none}
+.plates{position:absolute;overflow:hidden}
+.printArt{position:fixed;inset:0;overflow:hidden}
+.printArt svg{position:absolute}
+body.home{background:radial-gradient(ellipse at 43% 48%,#509fe5,#247bd8 55%,#1561bb)}
+body::after{content:'';position:fixed;inset:0;z-index:14;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='182' height='182'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.64' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='linear' slope='3' intercept='-1'/%3E%3CfeFuncG type='linear' slope='3' intercept='-1'/%3E%3CfeFuncB type='linear' slope='3' intercept='-1'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Cpath d='M0 0H182V182H0Z' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");mix-blend-mode:soft-light;opacity:.22}
+body.home::after{opacity:.43}
+.sweep{width:100%;height:100%;inset:0}
+.sprig{width:32%;right:-2%;bottom:10%;transform:rotate(-4deg)}
+.bud{width:11%;left:-2.5%;top:29%;transform:rotate(-14deg)}
+.home main:before{content:'';position:absolute;bottom:-1px;left:0;width:100%;height:15.3%;background:var(--stock);clip-path:polygon(0 11%,5% 14%,9% 12%,16% 18%,23% 13%,29% 14%,36% 8%,43% 11%,46% 7%,53% 10%,60% 7%,63% 10%,69% 6%,75% 8%,86% 3%,92% 5%,100% 0,100% 100%,0 100%)}
+.home main:after{content:'';position:absolute;bottom:0;left:0;width:24%;height:6%;background:radial-gradient(#211e23 1px,transparent 1.2px) 0 0/5px 5px;mask-image:linear-gradient(16deg,#000,transparent 56%);pointer-events:none}
+.home #stage canvas,.home #stage img{filter:drop-shadow(2px 2px 0 #fff2d5) drop-shadow(-2px -2px 0 #fff2d5) drop-shadow(2px 6px 0 #211c23)}
+.home #stage.heroView.focused{background:var(--stock);border:2px solid}
+.home .indexButton,.home .homeShare,.outline,.pill,select,dialog,.lesson .panel,.opts select,.home.menu header{background-color:var(--stock)}
+.home .stats strong{font-size:1.8em}
+.home .cadbar .on{color:#aa221b}
+.home .cadbar .on:after{border-color:#d53621}
+.home .dragline text{fill:var(--stock)}
+.home .dragline path{stroke:var(--stock)}
+.home .poster .listen,.home .poster .amp,.home .pick{filter:drop-shadow(1.5px 3px 0 #1a1922)}
+body:not(.home){background:radial-gradient(ellipse at 31% 48%,#b9dff3,#91bfe9 65%,#5898dd)}
+body:not(.home) .printArt{z-index:-1}
+body:not(.home) .printArt .bud{display:none}
+body:not(.home) .printArt .sweep{height:29%;width:32%;inset:auto -7% 0 auto}
+body:not(.home) .printArt .sprig{width:16%;bottom:0;right:-5%}
+footer{position:relative}
+footer:before{content:'';position:absolute;inset:0 calc(-1 * var(--pad));background:var(--stock);z-index:-1}
+.action,#next,.pill.on{background:var(--sun);box-shadow:2px 2px var(--press);color:var(--press)}
+.lesson .panel{background-color:#fff6e2}
+.lesson h2 em,.listenIntro h2 em,.parts h2 em{color:#9f221a}
+.lesson .kicker:before,.parts .kicker:before,.listenIntro .kicker:before{color:#d83220}
+.listening .console{background-color:var(--press);box-shadow:5px 6px var(--cobalt);color:var(--stock);border:2px solid #141415}
+@media(max-width:740px) and (orientation:portrait){
+ .home main:before{height:calc(149px + 1svh)}
+ .home main:after{height:28px}
+ .sprig{width:45%;right:-9%;bottom:140px}
+ .bud{width:20%;left:-5%;top:38%}
+ .home .poster .listen,.home .poster .amp{filter:drop-shadow(1px 1px 0 #1a1922)}
+ .home #stage canvas,.home #stage img{filter:drop-shadow(1px 1px 0 #fff1cd) drop-shadow(-1px -1px 0 #fff1cd) drop-shadow(1px 3px 0 #211c23)}
+ .home .stats strong{font-size:1.35em}
+ body:not(.home) .printArt{display:none}
+}
+@media(max-height:520px) and (orientation:landscape){
+ .home main:before{height:20%}
+ .sprig{bottom:12%;width:24%}
+ .bud{top:30%;width:10%}
+}
+@media(min-width:741px) and (max-width:920px) and (orientation:portrait){
+ .home main:before{height:22%}
+}
 </style>
 <button class=indexButton aria-label="Chapter menu" aria-expanded=false onclick="toggleIndex()">☰</button>
 <header><button class=brand onclick="go(0)" aria-label="Wolf Junior Guitar home">Wolf Junior Guitar</button><nav id=nav></nav><button class=outline onclick="openInfo('files')">Design files ↓</button><select aria-label="Chapter" id=mobileNav></select></header>
+<!-- Original spot-colour decorations, shared by the cover and lesson pages. -->
+<svg class="plates" width="0" height="0" aria-hidden="true" focusable="false">
+<defs>
+ <pattern id="screen" width="6" height="6" patternUnits="userSpaceOnUse">
+  <circle r="1.3" cx="1.5" cy="1.5" fill="#181925"/><circle r="1.3" cx="4.5" cy="4.5" fill="#181925"/>
+ </pattern>
+ <pattern id="typecase" width="92" height="60" patternUnits="userSpaceOnUse">
+  <path fill="url(#screen)" d="M0 0H44V10H26V20H8V30H0ZM48 30H92V60H78V40H48Z"/>
+  <path fill="#232127" d="M0 10H15V20H0ZM76 38H92V48H76Z"/>
+  <g font-family="monospace" font-size="11" font-weight="bold" fill="#1a1822" stroke="none">
+   <text x="41" y="10">::+ .</text><text x="15" y="20">xx*:•</text><text x="1" y="30">+.:</text>
+   <text x="51" y="29">. :::+</text><text x="33" y="39">x+</text><text x="58" y="49">+X</text><text x="24" y="59">. :x+$x</text>
+  </g>
+ </pattern>
+ <pattern id="letterInk" width="133" height="72" patternUnits="userSpaceOnUse" patternTransform="rotate(-6)">
+  <rect width="133" height="72" fill="#fff0cc"/>
+  <path fill="url(#typecase)" opacity=".7" d="M0 0H45V9H30V20H18V36H0ZM66 54H90V38H108V29H133V72H66Z"/>
+  <path fill="#e68d45" d="M19 11h9v6h-9zM110 31h8v8h-8zM56 60h5v6h-5z"/>
+ </pattern>
+ <path id="leafShape" d="M0 0C-17-34 -12-68 24-86Q51-100 57-121C70-90 64-41 37-24Q13-13 0 0Z"/>
+ <g id="leafPrint">
+  <use href="#leafShape" fill="#fff1d1"/>
+  <path d="M1-1Q20-60 53-91Q28-57 38-34L30-33L30-23L19-23L19-16Z" fill="#1d1b21"/>
+  <use href="#leafShape" fill="url(#typecase)"/>
+  <path d="M0 1Q12-37 39-66" stroke="#fff2dd" stroke-width="3" fill="none"/>
+ </g>
+ <g id="bough">
+  <path d="M-8 249C74 185 204 212 287 95Q327 44 382 51M140 189Q174 174 160 121M270 117Q293 104 324 134T367 138Q379 112 354 117T342 157Q366 197 402 160" fill="none" stroke="#fff0cf" stroke-width="4"/>
+  <use href="#leafPrint" transform="translate(43 218) rotate(-45) scale(1.38 1.4)"/>
+  <use href="#leafPrint" transform="translate(71 211) rotate(-13) scale(.82)"/>
+  <use href="#leafPrint" transform="translate(96 205) rotate(79) scale(.9 1.1)"/>
+  <use href="#leafPrint" transform="translate(165 155) rotate(-56) scale(.82)"/>
+  <use href="#leafPrint" transform="translate(161 128) rotate(-15) scale(.85)"/>
+  <use href="#leafPrint" transform="translate(194 169) rotate(55) scale(1.04 .96)"/>
+  <use href="#leafPrint" transform="translate(241 148) rotate(-28) scale(.72)"/>
+  <use href="#leafPrint" transform="translate(305 78) rotate(49) scale(.74)"/>
+ </g>
+</defs></svg>
+<div class="printArt" aria-hidden="true">
+ <svg class="sweep" viewBox="0 0 1200 750" preserveAspectRatio="none">
+  <path fill="#ef3525" d="M197 790Q568 398 1220 311V790Z"/>
+  <path fill="url(#screen)" opacity=".23" d="M525 770Q834 514 1210 426V770Z"/>
+ </svg>
+ <svg class="sprig" viewBox="0 0 420 255"><use href="#bough" transform="translate(420 0) scale(-1 1)"/></svg>
+ <svg class="bud" viewBox="0 0 160 200">
+  <path d="M-6 189Q58 141 54 80T18 40Q2 66 30 69T53 43" fill="none" stroke="#ffeecb" stroke-width="4"/>
+  <use href="#leafPrint" transform="translate(50 121) rotate(15) scale(.8)"/>
+  <use href="#leafPrint" transform="translate(21 166) rotate(63) scale(.68)"/>
+  <use href="#leafPrint" transform="translate(37 147) rotate(-57) scale(.62)"/>
+ </svg>
+</div>
+
 <main>
 <div id=stage class=heroView aria-label="Rotatable 3D CAD model"></div>
 <div class="story hero active">
@@ -478,34 +584,34 @@ M693 157L721 74Q752 84 740 111Q733 126 703 121L725 171" />
 <path id=gword d="M223 170C198 138 163 184 179 215Q192 240 222 218L224 196L205 197 M252 155Q245 223 268 221T293 151M326 151L323 218M356 150L406 149M382 152L380 218M424 219L452 153L472 224M435 197L462 198M502 229L512 160Q554 165 545 187Q538 205 507 197L540 234"/>
 <path id=spark d="M0 -22Q3 -4 16 0Q3 4 0 22Q-3 4 -16 0Q-2 -4 0 -22Z"/>
 </defs>
-<g transform="translate(6 6) scale(.95 1)" stroke="#18213c"><use href="#wolfword" transform="translate(1 4)" stroke-width="28"/><use href="#wolfword" stroke-width="28"/><use href="#wolfword" stroke="#ffe372" stroke-width="22"/></g>
-<g stroke="#18213c"><use href="#gword" transform="translate(1 3)" stroke-width="22"/><use href="#gword" stroke-width="22"/><use href="#gword" stroke="#ff7367" stroke-width="16"/></g>
+<g transform="translate(6 6) scale(.95 1)" stroke="#191821"><use href="#wolfword" transform="translate(2 7)" stroke-width="28"/><use href="#wolfword" stroke-width="28"/><use href="#wolfword" stroke="url(#letterInk)" stroke-width="23"/></g>
+<g stroke="#191821"><use href="#gword" transform="translate(1 3)" stroke-width="22"/><use href="#gword" stroke-width="22"/><use href="#gword" stroke="#ffb33d" stroke-width="16"/></g>
 <g stroke="#191511" stroke-width="3" fill="#fffdf4"><use href="#spark" x="116" y="207"/><use href="#spark" x="609" y="208"/></g>
 <path stroke="#191511" stroke-width="3" d="M70 190l22 11m-28 19 25-5m545-11 24-16m-24 29 29 4"/>
 </svg></h1>
 <button class=listen aria-label="Listen to the guitars" onclick="go(1)">
 <svg viewBox="0 0 280 248" fill="#151411" stroke="#151411" stroke-width="3" stroke-linecap=round stroke-linejoin=round aria-hidden="true">
-<path fill="#74bbea" d="M45 138C-3 19 182-31 198 94L186 95C171-5 17 32 57 133Z"/>
+<path fill="#ffead0" d="M45 138C-3 19 182-31 198 94L186 95C171-5 17 32 57 133Z"/>
 <path d="M75 111L54 28Q54 18 62 23L122 66L159 22Q167 15 167 29L166 82Q186 88 196 104L242 118Q253 123 243 134Q212 174 159 176L120 202L124 180L84 187L92 165L58 166Z"/>
 <path fill="#ff9688" d="M80 80L67 39L105 69ZM133 70L157 39L153 78Z"/>
-<path fill="#fffdf0" d="M106 135Q142 131 153 102Q159 126 197 111L241 124Q223 170 154 168L134 179L137 161L105 168L117 151Z"/>
+<path fill="#fff0cf" d="M106 135Q142 131 153 102Q159 126 197 111L241 124Q223 170 154 168L134 179L137 161L105 168L117 151Z"/>
 <ellipse cx="238" cy="122" rx="15" ry="12"/><path d="M163 132q14 22 45 9" fill="none"/>
 <path d="M179 148Q189 182 206 167Q213 161 198 144Z" fill="#f77d83"/><path d="M190 149l6 10"/>
 <g stroke="#fff9e1" stroke-width="4" fill=none><path d="M124 105q12 6 17-8M166 94q8 5 12-4"/></g>
-<path fill="#78c68b" d="M57 102C101 85 126 166 87 179C43 195 19 119 57 102Z"/>
-<ellipse cx="63" cy="143" rx="23" ry="35" transform="rotate(-24 63 143)" fill="#8dd9a2"/>
+<path fill="#f3542a" d="M57 102C101 85 126 166 87 179C43 195 19 119 57 102Z"/>
+<ellipse cx="63" cy="143" rx="23" ry="35" transform="rotate(-24 63 143)" fill="url(#letterInk)"/>
 <path d="M55 128l9 28m-14-14 23-6M66 179Q63 218 30 186" fill="none"/>
 <path d="M209 63l11-27 9 14 26-17-21 35-8-14-14 18Z" fill="#f87243"/>
-<path d="M73 197Q133 181 209 181Q249 187 236 222Q224 241 92 242Q55 244 57 217Q58 205 73 197Z" fill="#fffef5"/>
+<path d="M73 197Q133 181 209 181Q249 187 236 222Q224 241 92 242Q55 244 57 217Q58 205 73 197Z" fill="#fff0cf"/>
 <text x="150" y="226" transform="rotate(-5 150 214)" text-anchor="middle" stroke="none" font-size="37">LISTEN ▶</text>
 </svg></button>
 <button class=amp aria-label="Explore the engineering" onclick="go(2)">
 <svg viewBox="0 0 280 248" stroke="#191511" stroke-width="3" stroke-linecap=round stroke-linejoin=round fill="#191511" aria-hidden="true">
-<defs><pattern id=grille width="9" height="9" patternUnits="userSpaceOnUse"><rect width="9" height="9" fill="#ffe6c4" stroke="none"/><path d="M0 0L9 9M9 0L0 9" stroke-width="1.2"/></pattern></defs>
+<defs><pattern id=grille width="9" height="9" patternUnits="userSpaceOnUse"><rect width="9" height="9" fill="#ffeaca" stroke="none"/><path d="M0 0L9 9M9 0L0 9" stroke-width="1.2"/></pattern></defs>
 <g transform="rotate(6 140 125)">
 <path d="M78 58Q77 21 109 22L157 23Q184 24 185 53L173 54Q169 35 157 35L108 34Q91 35 90 58Z"/>
 <path d="M41 53L247 42L266 58L265 204L242 220L39 218Z"/>
-<path fill="#6fbaf1" d="M28 64Q28 50 47 50L227 53Q246 53 245 68L243 206Q242 218 230 219L43 215Q26 214 26 202Z"/>
+<path fill="#ffb538" d="M28 64Q28 50 47 50L227 53Q246 53 245 68L243 206Q242 218 230 219L43 215Q26 214 26 202Z"/>
 <path d="M42 68L231 70L230 104L41 102Z"/>
 <g fill="#fffef9" stroke="none"><circle cx="64" cy="85" r="10"/><circle cx="96" cy="85" r="10"/><circle cx="128" cy="86" r="10"/><circle cx="160" cy="86" r="10"/><circle cx="210" cy="87" r="7" fill="#ff7046"/></g>
 <path d="M64 85l-3-9M96 85l3-8M128 86l7-5M160 86l-5-8"/>
@@ -523,7 +629,7 @@ M693 157L721 74Q752 84 740 111Q733 126 703 121L725 171" />
 <svg class=dragline viewBox="0 0 245 75" aria-hidden="true">
 <g transform="rotate(-7 120 35)"><text x="91" y="37" font-size="27">Drag to spin!</text><path d="M84 27Q18 4 24 65L11 50M24 65l14-14" stroke="#181310" fill="none" stroke-width="2.4" stroke-linecap="round"/></g></svg>
 <div class=cadbar id=heroViews><button data-v=hero>Studio</button><button data-v=face>Front</button><button data-v=hardware>Controls</button><button data-v=inside>Exploded</button><button data-v=rear>Rear</button></div>
-<button class=pick onclick="openInfo('files')" aria-label="Download design files"><svg viewBox="0 0 142 118" stroke="#171411" stroke-width="2.2"><path fill="#f499c1" d="M9 30C10 1 129 -9 134 31Q138 62 81 109Q67 120 52 106Q4 58 9 30Z"/><text x="70" y="46" font-size="25" text-anchor="middle" stroke="none">DESIGN</text><text x="70" y="73" font-size="25" text-anchor="middle" stroke="none">FILES ↓</text></svg></button>
+<button class=pick onclick="openInfo('files')" aria-label="Download design files"><svg viewBox="0 0 142 118" stroke="#171411" stroke-width="2.2"><path fill="#ffbb43" d="M9 30C10 1 129 -9 134 31Q138 62 81 109Q67 120 52 106Q4 58 9 30Z"/><text x="70" y="46" font-size="25" text-anchor="middle" stroke="none">DESIGN</text><text x="70" y="73" font-size="25" text-anchor="middle" stroke="none">FILES ↓</text></svg></button>
 <div class=stats><strong>Wolf 1</strong></div></div>
 
 <div class="story listening">

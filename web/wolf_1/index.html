@@ -463,10 +463,6 @@ button,select{touch-action:manipulation}
 }
 /* Screen print edition */
 :root{--paper:#f9edd3;--ink:#191719;--gold:#b92616;--sun:#ffce82;--violet:#ffb379}
-.print,.branch{position:absolute;pointer-events:none}
-.print{inset:0;width:100%;height:100%}
-.branch{width:min(38vw,62vh);right:-4%;bottom:12%;transform:rotate(-6deg)}
-.home main{background:linear-gradient(transparent 86%,#242123 86%)}
 .home .poster{grid-template-columns:16% 64% 16%;gap:2%;height:32%;top:3%;width:min(90vw,166vh)}
 .home .poster button,.home .pick{filter:url(#stamp);font:900 15px Sans}
 .home .pick{width:min(8vw,12vh)}
@@ -496,7 +492,6 @@ body:not(.home) .console{background:#201f20;box-shadow:6px 6px #086add}
 body:not(.home) :is(.action,#next,.pill.on){background:#004eb5;color:#fff4de}
 body:not(.home) .kicker:before{content:'+'}
 @media(max-width:740px) and (orientation:portrait){
- .home main{background:linear-gradient(transparent calc(100% - 150px),#242123 0)}
  .home .poster{top:6%;height:35%;width:96%}
  .home .poster h1{width:93%;height:48%}
  .home .poster button{width:32%;height:47%}
@@ -505,16 +500,13 @@ body:not(.home) .kicker:before{content:'+'}
  .home .cadbar button{font-size:clamp(10px,2.9vw,14px)}
  .home .cadbar .on{box-shadow:none}
  .home .compareNow{font-size:3.15vw}
- .branch{bottom:141px;width:46%;right:-7%}
 }
 @media(max-height:520px) and (orientation:landscape){
  .home .poster{width:80%;height:27%;top:1%}
  .home .cadbar button{font-size:10px}
  .home .pick{bottom:1%;width:8%}
- .home main{background:linear-gradient(transparent 82%,#242123 82%)}
 }
 @media(min-width:741px) and (max-width:920px) and (orientation:portrait){
- .branch{bottom:24%}
  .home .pick{width:11%}
  .home .stats{font-size:2vw}
  .home .compareNow{font-size:15px}
@@ -534,7 +526,7 @@ body:not(.home) footer #next{border-radius:0}
 <main>
 <div id=stage class=heroView aria-label="Rotatable 3D CAD model"></div>
 <div class="story hero active">
-<svg class="print" aria-hidden="true" viewBox="0 0 1200 800" preserveAspectRatio="none">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
 <defs><pattern id="screen" width="6" height="6" patternUnits="userSpaceOnUse">
   <circle r="1.3" cx="1.5" cy="1.5" fill="#181925"/><circle r="1.3" cx="4.5" cy="4.5" fill="#181925"/>
  </pattern>
@@ -551,25 +543,6 @@ body:not(.home) footer #next{border-radius:0}
   <path fill="url(#typecase)" opacity=".92" d="M0 0H45V9H30V20H18V36H0ZM66 54H90V38H108V29H133V72H66Z"/>
   <path fill="#e68d45" d="M19 11h9v6h-9zM110 31h8v8h-8zM56 60h5v6h-5z"/>
  </pattern>
- <path id="leafShape" d="M0 0C-17-34 -12-68 24-86Q51-100 57-121C70-90 64-41 37-24Q13-13 0 0Z"/>
- <g id="leafPrint">
-  <use href="#leafShape" fill="#fff1d1"/>
-  <path d="M1-1Q20-60 53-91Q28-57 38-34L30-33L30-23L19-23L19-16Z" fill="#1d1b21"/>
-  <use href="#leafShape" fill="url(#typecase)"/>
-  <path d="M0 1Q12-37 39-66" stroke="#fff2dd" stroke-width="3" fill="none"/>
- </g>
- <g id="bough">
-  <path d="M-8 249C74 185 204 212 287 95Q327 44 382 51M140 189Q174 174 160 121M270 117Q293 104 324 134T367 138Q379 112 354 117T342 157Q366 197 402 160" fill="none" stroke="#fff0cf" stroke-width="4"/>
-  <use href="#leafPrint" transform="translate(43 218) rotate(-45) scale(1.38 1.4)"/>
-  <use href="#leafPrint" transform="translate(71 211) rotate(-13) scale(.82)"/>
-  <use href="#leafPrint" transform="translate(96 205) rotate(79) scale(.9 1.1)"/>
-  <use href="#leafPrint" transform="translate(165 155) rotate(-56) scale(.82)"/>
-  <use href="#leafPrint" transform="translate(161 128) rotate(-15) scale(.85)"/>
-  <use href="#leafPrint" transform="translate(194 169) rotate(55) scale(1.04 .96)"/>
-  <use href="#leafPrint" transform="translate(241 148) rotate(-28) scale(.72)"/>
-  <use href="#leafPrint" transform="translate(305 78) rotate(49) scale(.74)"/>
- </g>
-
 <filter id="rub" x="-8%" y="-15%" width="116%" height="135%">
  <feTurbulence type="fractalNoise" baseFrequency=".24" numOctaves="3" result="fibres"/>
  <feDisplacementMap in="SourceGraphic" in2="fibres" scale="4" xChannelSelector="R" yChannelSelector="G"/>
@@ -582,12 +555,7 @@ body:not(.home) footer #next{border-radius:0}
  <feFuncB type="discrete" tableValues=".09 .09 .14 .77 .8"/>
  </feComponentTransfer>
 </filter>
-</defs>
-<path d="M240 800Q499 375 1200 274V800Z" fill="#fa301b"/>
-<path d="M394 800Q665 493 1200 433V800Z" fill="url(#screen)" opacity=".6"/>
-<path d="M0 800Q643 637 1200 485V800Z" fill="#242123"/>
-</svg>
-<svg class="branch" viewBox="0 0 420 255" aria-hidden="true"><use href="#bough" transform="translate(420 0) scale(-1 1)" filter="url(#rub)"/></svg>
+</defs></svg>
 <div class=poster>
 <h1 aria-label="Wolf Junior Guitar"><svg viewBox="0 0 800 242" aria-hidden="true">
 <defs><text id="mast" x="0" y="183" textLength="760" lengthAdjust="spacingAndGlyphs" style="font:1000 240px Sans;letter-spacing:-4px">WOLF JUNIOR</text></defs>

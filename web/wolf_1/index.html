@@ -159,7 +159,7 @@ h2{font-size:clamp(47px,5.25vw,88px);letter-spacing:-.055em;line-height:1}
 .poster .amp{grid-column:3;grid-row:1;transform:rotate(3deg)}
 .poster .listen:hover,.poster .amp:hover,.pick:hover{transform:rotate(-8deg) scale(1.07)}
 .home #stage.heroView{top:38%;height:47%;left:4%;width:92%}
-.home #stage.heroView.focused{left:13%;width:74%;height:44%;top:39%;border-radius:45% 54% 44% 51%;background:#ffeec0}
+.home #stage.heroView.focused{left:13%;width:74%;height:44%;top:39%}
 .home #stage canvas,.home #stage img{filter:drop-shadow(0 10px 6px #47200536)}
 .home .cadbar{left:50%;transform:translateX(-50%);bottom:6%;gap:2.3vw}
 .cadbar button{font-size:clamp(17px,1.65vw,28px);position:relative}
@@ -277,7 +277,6 @@ body:after{content:'';position:fixed;inset:0;pointer-events:none;z-index:12;back
 .home .stats span{margin:0 4px}
 .dragline{left:54%;top:39%}
 dialog{background:#fffdf5}
-.home #stage.heroView.focused{background:#c7e7f7}
 .key{color:#13253b}
 @media(max-width:740px){.home .stats{bottom:14%}.home .stats strong{font-size:1.4em}}
 /* Handheld layout */
@@ -313,7 +312,6 @@ button,select{touch-action:manipulation}
  .poster h1{height:47%;width:76%}
  .poster button{width:44%;height:53%}
  .home #stage.heroView,.home #stage.heroView.focused{height:calc(56% - 144px);top:43%;left:1%;width:98%}
- .home #stage.heroView.focused{border-radius:28px}
  .home .cadbar{bottom:34px;width:94%;left:50%;gap:1px}
  .home .hint{bottom:8px;font-size:clamp(12px,3.55vw,16px)}
  .home .pick{width:min(18vw,77px);bottom:82px;right:3%}
@@ -469,7 +467,6 @@ button,select{touch-action:manipulation}
 .home .indexButton,.home .homeShare{border:0;background:none;color:#fff1d3;border-radius:0}
 .home .indexButton{font-family:Arial,sans-serif}
 .home #stage canvas,.home #stage img{filter:drop-shadow(1px 2px 0 #fff2d3) drop-shadow(2px 7px 0 #191719)}
-.home #stage.heroView.focused{background:#fff0cc;border-radius:0}
 .home .stats,.home .hint,.home .cadbar,.dragline{color:#fff0cc;text-transform:uppercase;transform:none}
 .home .stats{bottom:5%;font:900 italic 1.3vw Sans;letter-spacing:-.045em}
 .home .stats strong{font:italic 1000 1.85em Sans}
@@ -478,13 +475,14 @@ button,select{touch-action:manipulation}
 .home .hint,.dragline{font-size:clamp(10px,.85vw,14px);font-weight:400}
 .dragline{top:38%;text-align:center}
 body:not(.home) :is(h2,button,span,label,select,strong,.num,.legend,.kicker,.brand,.read,.share,.key,.pill,#next,#tracks span,.console button,.lesson svg text),dialog{font-family:Sans,Arial,sans-serif}
-body:not(.home) :is(.panel,button,select,.console,dialog),dialog{border-radius:0}
+body:not(.home) :is(.panel,.console,dialog),dialog{border-radius:clamp(20px,2.2vw,36px)}
+body:not(.home) :is(.outline,.pill,.action,select,#next){border-radius:14px}
 body:not(.home) :is(h2,.brand,#tracks span,.num){font-weight:900;letter-spacing:-.055em;transform:none}
 body:not(.home) h2{line-height:.98;font-size:clamp(40px,4.5vw,80px)}
 body:not(.home) :is(nav button,.outline,.action,#next,.kicker,.read,.pill,.brand){font-weight:700;font-size:14px}
 body:not(.home) .brand{font-size:20px}
-body:not(.home) .lesson .panel{background:#fff9ed;border:1px solid}
-body:not(.home) .console{background:#201f20;box-shadow:6px 6px #086add}
+body:not(.home) .lesson .panel{background:#fff9ed;border:1px solid #10284b;box-shadow:0 6px 0 #083c87}
+body:not(.home) .console{background:#201f20;box-shadow:0 6px 0 #083c87}
 body:not(.home) :is(.action,#next,.pill.on){background:#004eb5;color:#fff4de}
 body:not(.home) .kicker:before{content:'+'}
 @media(max-width:740px) and (orientation:portrait){
@@ -509,16 +507,16 @@ body:not(.home) .kicker:before{content:'+'}
  .home .cadbar button{min-height:36px}
 }
 .home .poster .amp text{font-size:18px}
-body:not(.home) footer #next{border-radius:0}
 
-/* Chapter navigation shares the cover ink. Keep the original lesson surfaces. */
+
+/* Chapter navigation shares the cover ink. */
 body:not(.home) :is(header,footer,.key,.label3d){color:#fff0cc}
 body:not(.home) .brand svg{width:clamp(130px,13vw,181px);height:auto}
 body:not(.home) :is(nav button,header .outline,footer .key,footer #next){
  font:700 clamp(11px,1vw,16px) Menlo,monospace;letter-spacing:.035em;text-transform:uppercase
 }
 body:not(.home) header{border-bottom:1px solid #fff0cc80}
-body:not(.home) nav button{height:34px;color:inherit}
+body:not(.home) nav button{height:34px;color:inherit;border-radius:10px}
 body:not(.home) nav button:is(.on,:hover){background:#fff0cc;color:#191719;box-shadow:6px 0 #fff0cc,-6px 0 #fff0cc}
 body:not(.home) nav .on:before{display:none}
 body:not(.home) :is(header .outline,#mobileNav,footer #prev,footer #next){background:#fff0cc;color:#191719;border:1px solid #fff0cc}
@@ -527,16 +525,12 @@ body:not(.home) .steps button:before{background:#fff0cc70}
 body:not(.home) .steps button:is(.on,:hover):before{background:#fff0cc}
 body:not(.home) .key{font-weight:400;font-size:11px}
 body:not(.home) :is(.lesson,.parts)>div:first-child,.listening .listenIntro{
- background:#f9edd3;box-shadow:0 0 0 min(1.7vw,23px) #f9edd3
+ color:white
 }
 @media(max-width:920px){
- .inRoom .listening.active{background:linear-gradient(to right,transparent 1.4vw,#f9edd3 1.4vw calc(100% - 1.4vw),transparent 0)}
- .inRoom .listening .listenIntro{background:none;box-shadow:none}
  body:not(.home) .brand svg{width:clamp(112px,34vw,144px)}
 }
-@media(max-width:740px){
- body:not(.home) :is(.lesson,.parts)>div:first-child{box-shadow:0 0 0 2.8vw #f9edd3}
-}
+
 
 /* Cream ink for the original circled view selector. */
 .home .cadbar button{color:#fff0cc;text-transform:none}
@@ -550,12 +544,23 @@ body:not(.home) :is(.lesson,.parts)>div:first-child,.listening .listenIntro{
 .home.menu nav .on{color:#005ac4}
 
 /* Match the chapter titles to the cover without recoloring the data plots. */
-body:not(.home) .story h2{color:#10284b;line-height:1.03;letter-spacing:-.05em;text-wrap:balance}
-.story h2 em{display:block;color:#005bc5}
+body:not(.home) .story h2{color:#fff;line-height:1.03;letter-spacing:-.05em;text-wrap:balance}
+.story h2 em{display:block;color:#fff0cc}
 .story .kicker,.story .kicker:before,.story .try:before,.story .read{color:#004fae}
 .story .read:hover{color:#10284b}
 body:not(.home) .story .kicker{font:700 12px/1.4 Menlo,monospace;letter-spacing:.055em;text-transform:uppercase}
 body:not(.home) .story .kicker:before{content:"";width:22px;height:2px;background:currentColor}
+
+/* Keep the explanatory text on the blue page and isolate diagram colors. */
+.story > div:first-child :is(.kicker,.read,output),
+.story > div:first-child .try:before{color:#fff0cc}
+.story > div:first-child .read:hover,.story > div:first-child .note{color:white}
+.story > div:first-child .kicker:before{color:inherit}
+.mathline span:last-child{color:#10284b;background:#fff0cc}
+body:not(.home) :is(.listenIntro,.parts) :is(.pill,select),
+body:not(.home) .story.lesson .end .action{color:#10284b;background:#fff9ed;border-color:#fff9ed}
+body:not(.home) .parts .pill.on{background:#10284b;color:#fff0cc}
+.parts input{accent-color:#fff0cc}
 </style>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
 <defs><filter id="stamp" color-interpolation-filters="sRGB">
